@@ -29,6 +29,11 @@ langchain==0.3.27
 # 0.6.0에서 subscriber()의 auto_commit/auto_commit_interval_ms 인자가 제거됨(→ ack_policy로 대체).
 # base_consumer.py가 auto_commit 방식을 쓰므로 0.5.x로 고정. (버전 안 박으면 리빌드 때 0.6.x로 올라가 깨짐)
 faststream[kafka]>=0.5,<0.6
+
+# OpenTelemetry 분산 트레이싱 — Tempo로 OTLP 발행 + FastStream Kafka trace 전파
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+opentelemetry-instrumentation-fastapi
 python-snappy==0.7.3
 
 # Google API
