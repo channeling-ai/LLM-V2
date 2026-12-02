@@ -7,6 +7,7 @@ from core.config.logging_config import setup_logging
 from core.config.database_config import test_pg_connection
 from core.cache.redis_client import get_redis_client, RedisClient
 from core.kafka.kafka_broker import kafka_broker
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor  # HTTP 서버 span
 from domain.idea.controller.idea_controller import router as idea_router
 from domain.report.controller.dummy_report_controller import router as dummy_report_router
 from domain.trend_keyword.controller.trend_keyword_controller import router as trend_router
@@ -22,6 +23,7 @@ setup_logging()
 setup_discord_logging()
 
 app = FastAPI(title="Channeling LLM API", version="1.0.0")
+FastAPIInstrumentor.instrument_app(app)  # BE→FastAPI HTTP 경계에서 trace 이어받기
 
 logger = logging.getLogger(__name__)
 # 라우터 등록

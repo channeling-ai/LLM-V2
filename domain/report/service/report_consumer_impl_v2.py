@@ -182,6 +182,8 @@ class ReportConsumerImplV2(ReportConsumer):
                 ),
                 topic=kafka_config.report_result_v3,
                 key=to_message_key(report_id),
+                # 본문이 깨져도 살아남는 헤더 — BE가 역직렬화 실패 시 taskId로 즉시 종결
+                headers={"task_id": str(task_id), "step": "overview"},
             )
             logger.info("[V2] Overview 결과 발행 완료 (%.2f초)", time.time() - start_time)
 
@@ -196,6 +198,7 @@ class ReportConsumerImplV2(ReportConsumer):
                 ),
                 topic=kafka_config.report_result_v3,
                 key=to_message_key(report_id),
+                headers={"task_id": str(task_id), "step": "overview"},
             )
         finally:
             logger.info("[V2] handle_overview 전체 처리 시간: %.3f초", time.time() - start_time)
@@ -288,6 +291,7 @@ class ReportConsumerImplV2(ReportConsumer):
                 ),
                 topic=kafka_config.report_result_v3,
                 key=to_message_key(report.id),
+                headers={"task_id": str(task_id), "step": "analysis"},
             )
             logger.info(f"[V2] analysis Kafka 발행 완료: report_id={report.id}")
 
@@ -304,6 +308,7 @@ class ReportConsumerImplV2(ReportConsumer):
                     ),
                     topic=kafka_config.report_result_v3,
                     key=to_message_key(report_id_raw),
+                    headers={"task_id": str(task_id), "step": "analysis"},
                 )
             except Exception as pub_err:
                 logger.error(f"[V2] Kafka 실패 알림 발행 실패: {pub_err!r}")
